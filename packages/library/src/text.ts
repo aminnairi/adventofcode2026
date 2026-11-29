@@ -10,7 +10,11 @@ export class Text {
   }
 
   public get lines(): List<Text> {
-    return List.from(this.value.split("\n").map(item => new Text(item)));
+    return List.from(this.value.split("\n").map(item => new Text(item))).except(line => line.empty);
+  }
+
+  public get empty(): boolean {
+    return this.value.trim().length === 0;
   }
 
   public splitAtIndex(index: number): Tuple<Text, Text> {
