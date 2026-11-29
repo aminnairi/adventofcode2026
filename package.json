@@ -1,0 +1,7 @@
+{
+  "$schema": "https://www.schemastore.org/package.json",
+  "workspaces": [
+    "packages/adventofcode",
+    "days/day1/part1"
+  ]
+}
