@@ -1,0 +1,31 @@
+export class Numeric {
+  private constructor(private readonly value: number) {}
+
+  public static from(value: number) {
+    return new Numeric(value);
+  }
+
+  public increment(): Numeric {
+    return new Numeric(this.value + 1);
+  }
+
+  public add(numeric: Numeric): Numeric {
+    return new Numeric(this.value + numeric.value);
+  }
+
+  public subtract(numeric: Numeric): Numeric {
+    return new Numeric(this.value - numeric.value);
+  }
+
+  public get negative(): boolean {
+    return this.value < 0;
+  }
+
+  public greaterThan(numeric: Numeric): boolean {
+    return this.value > numeric.value;
+  }
+
+  public unwrap(): number {
+    return this.value;
+  }
+}

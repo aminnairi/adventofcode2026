@@ -1,18 +1,43 @@
-import { readLines } from "@adventofcode/library/filesystem/readLines";
-import { compose } from "@adventofcode/library/functions/compose";
-import { add } from "@adventofcode/library/math/add";
-import { stringToNumber } from "@adventofcode/library/transformations/stringToNumber";
-import { map } from "@adventofcode/library/array/map";
-import { sum } from "@adventofcode/library/array/sum";
+import { readFile } from "node:fs/promises";
+import { Numeric, Text, Tuple } from "@adventofcode/library";
 
-const lines = await readLines("data/input.txt");
+const buffer = await readFile("data/input.txt");
+const text = Text.from(buffer.toString());
 
-const solve = compose(
-  map(stringToNumber),
-  map(add(1)),
-  sum,
-);
+const lines = text.lines.update(line => {
+  return line.splitAtIndex(1).updateSecond(second => {
+    return second.toNumericOr(Numeric.from(0));
+  });
+}).transform(Tuple.from(Numeric.from(0), Numeric.from(0)), (accumulator, movement) => {
+  if (movement.first.equals(Text.from("L"))) {
+    const rotation = accumulator.first.subtract(movement.second);
 
-const solution = solve(lines);
+    if (rotation.negative) {
+      return Tuple.from(
+        rotation,
+        accumulator.second.increment(),
+      );
+    }
 
-console.log(solution);
+    return Tuple.from(
+      rotation,
+      accumulator.second,
+    );
+  }
+
+  const rotation = accumulator.first.add(movement.second);
+
+  if (rotation.greaterThan(Numeric.from(99))) {
+    return Tuple.from(
+      rotation,
+      accumulator.second.increment(),
+    );
+  }
+
+  return Tuple.from(
+    rotation,
+    accumulator.second,
+  );
+});
+
+console.log(lines.second.unwrap());
