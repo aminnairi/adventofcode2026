@@ -15,6 +15,12 @@ export class List<A> {
     });
   }
 
+  public except(condition: (item: A) => boolean): List<A> {
+    return new List(this.items.filter(item => {
+      return !condition(item);
+    }));
+  }
+
   public transform<B>(initialValue: B, transformer: (accumulator: B, item: A) => B): B {
     return this.items.reduce((accumulator, item) => {
       return transformer(accumulator, item);
