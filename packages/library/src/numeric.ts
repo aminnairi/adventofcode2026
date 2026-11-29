@@ -25,6 +25,10 @@ export class Numeric {
     return this.value > numeric.value;
   }
 
+  public equals(numeric: Numeric): boolean {
+    return this.value === numeric.value;
+  }
+
   public unwrap(): number {
     return this.value;
   }
