@@ -18,3 +18,9 @@ npm -w day1/part1 start
 
 > [!TIP]
 > Replace `day1` with the available [days](./days) and `part1` with the available part.
+
+## Test
+
+```bash
+npm -w packages/library test
+```
