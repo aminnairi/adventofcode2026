@@ -2,8 +2,8 @@
   "$schema": "https://www.schemastore.org/tsconfig.json",
   "compilerOptions": {
     "strict": true,
+    "target": "esnext",
     "module": "esnext",
-    "erasableSyntaxOnly": true,
     "noPropertyAccessFromIndexSignature": true,
     "exactOptionalPropertyTypes": true,
     "moduleResolution": "bundler",
