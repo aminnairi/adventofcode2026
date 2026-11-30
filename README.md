@@ -21,6 +21,20 @@ npm -w day1/part1 start
 
 ## Test
 
+### All
+
 ```bash
 npm --workspaces --if-present test
+```
+
+### Per day
+
+```bash
+npm -w days/day1/part1 test
+```
+
+### Library
+
+```bash
+npm -w packages/library test
 ```
