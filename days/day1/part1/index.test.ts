@@ -1,8 +1,7 @@
 import { test, expect } from "vitest";
 import { solve } from ".";
-import { Text } from "@adventofcode/library";
 
-const input = Text.from(`
+const input = `
 L44
 R35
 R4
@@ -4415,7 +4414,7 @@ L6
 R16
 L1
 R47
-`);
+`;
 
 test("It should solve the day1 part1", () => {
   const solution = solve(input);

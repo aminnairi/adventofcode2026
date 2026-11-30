@@ -1,50 +1,40 @@
-import { Numeric, Text, Tuple } from "@adventofcode/library";
+import { until } from "@adventofcode/library/until";
 
-export const solve = (input: Text) => {
-  const output = input.lines
-    .update((line) => {
-      return line.splitAtIndex(1).updateSecond((second) => {
-        return second.toNumericOr(Numeric.from(0));
-      });
-    })
-    .transform(Tuple.from(Numeric.from(50), Numeric.from(0)), (accumulator, movement) => {
-      const dial = accumulator.first;
-      const clicks = accumulator.second;
-      const direction = movement.first;
-      const rotation = movement.second;
+export const solve = (input: string) => {
+  const [resets] = input
+    .split("\n")
+    .filter((line) => line.trim().length !== 0)
+    .reduce(
+      ([resets, dial], line) => {
+        const direction = line.slice(0, 1);
+        const clicks = Number(line.slice(1) || 0);
 
-      const updatedDial = direction.when(
-        (previousDirection) => previousDirection.equals(Text.from("R")),
-        () =>
-          dial
-            .add(rotation)
-            .modulo(Numeric.from(100))
-            .when(
-              (previousDial) => previousDial.greaterThan(Numeric.from(99)),
-              (previousDial) => previousDial.subtract(Numeric.from(100)),
-              (previousDial) => previousDial,
-            ),
-        () =>
-          dial
-            .subtract(rotation)
-            .modulo(Numeric.from(100))
-            .when(
-              (previousDial) => previousDial.negative,
-              (previousDial) => previousDial.add(Numeric.from(100)),
-              (previousDial) => previousDial,
-            ),
-      );
+        const nextDial = until(clicks).reduce((dial) => {
+          const nextDial = direction === "R" ? dial + 1 : dial - 1;
 
-      const updatedClicks = updatedDial.when(
-        (previousDial) => previousDial.equals(Numeric.from(0)),
-        () => clicks.increment(),
-        () => clicks,
-      );
+          if (nextDial > 99) {
+            return 0;
+          }
 
-      return Tuple.from(updatedDial, updatedClicks);
-    });
+          if (nextDial > 99) {
+            return 0;
+          }
 
-  const clicks = output.second.unwrap();
+          if (nextDial < 0) {
+            return 99;
+          }
 
-  return clicks;
+          return nextDial;
+        }, dial);
+
+        if (nextDial === 0) {
+          return [resets + 1, nextDial];
+        }
+
+        return [resets, nextDial];
+      },
+      [0, 50] as [number, number],
+    );
+
+  return resets;
 };
