@@ -13,7 +13,7 @@ npm -w packages/library start
 In a new terminal, run the watcher for the wanted day.
 
 ```bash
-npm -w day1/part1 start
+npm -w days/day1/part1 start
 ```
 
 > [!TIP]
