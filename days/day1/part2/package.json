@@ -8,9 +8,8 @@
   "homepage": "https://github.com/aminnairi/adventofcode2026",
   "license": "GPL-3.0-only",
   "scripts": {
-    "start": "rolldown -cw",
-    "test": "vitest run",
-    "build": "rolldown -c"
+    "start": "vitest",
+    "test": "vitest run"
   },
   "repository": {
     "url": "https://github.com/aminnairi/adventofcode2026",
