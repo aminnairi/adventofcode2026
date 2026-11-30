@@ -33,6 +33,10 @@ export class Numeric {
     return this.value < numeric.value;
   }
 
+  public modulo(numeric: Numeric): Numeric {
+    return new Numeric(this.value % numeric.value);
+  }
+
   public unwrap(): number {
     return this.value;
   }
