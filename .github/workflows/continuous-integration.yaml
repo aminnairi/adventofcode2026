@@ -1,0 +1,19 @@
+name: Continuous Integration
+
+on:
+  push:
+    branches:
+      - development
+
+jobs:
+  continuous-integration:
+    name: Check if all challenges are solved correctly
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Dependencies
+        run: npm install
+
+      - name: npm --workspaces --if-present test
