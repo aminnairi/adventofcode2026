@@ -37,6 +37,14 @@ export class Numeric {
     return new Numeric(this.value % numeric.value);
   }
 
+  public when<A, B>(condition: (value: Numeric) => boolean, output: (value: Numeric) => A, fallback: (value: Numeric) => B): A | B {
+    if (condition(this)) {
+      return output(this);
+    }
+
+    return fallback(this);
+  }
+
   public unwrap(): number {
     return this.value;
   }
