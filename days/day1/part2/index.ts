@@ -1,4 +1,4 @@
-import { until } from "@adventofcode/library/until";
+import { until } from "@adventofcode/library";
 
 export const solve = (input: string) => {
   const initialValue = [50, 0] as [number, number];
