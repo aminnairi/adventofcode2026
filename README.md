@@ -22,5 +22,5 @@ npm -w day1/part1 start
 ## Test
 
 ```bash
-npm -w packages/library test
+npm --workspaces --if-present test
 ```
