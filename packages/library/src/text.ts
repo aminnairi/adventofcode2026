@@ -33,6 +33,14 @@ export class Text {
 
     return Numeric.from(Number(this.value));
   }
+  
+  public when<A, B>(condition: (text: Text) => boolean, output: (text: Text) => A, fallback: (text: Text) => B): A | B {
+    if (condition(this)) {
+      return output(this);
+    }
+
+    return fallback(this);
+  }
 
   public equals(text: Text): boolean {
     return text.value === this.value;
