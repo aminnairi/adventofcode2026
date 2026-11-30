@@ -2,6 +2,7 @@
   "$schema": "https://www.schemastore.org/package.json",
   "workspaces": [
     "packages/library",
-    "days/day1/part1"
+    "days/day1/part1",
+    "days/day1/part2"
   ]
 }
