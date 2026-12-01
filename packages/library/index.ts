@@ -2,3 +2,7 @@ export * from "./src/chunks";
 export * from "./src/splitWhen";
 export * from "./src/until";
 export * from "./src/windows";
+
+export * from "./src/basics";
+export * as string from "./src/string";
+export * as array from "./src/array";
