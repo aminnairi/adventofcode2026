@@ -7,7 +7,7 @@ export const solve = (input: string) => {
     array.occurrences,
     array.reverseSortBy(tuple.second),
     array.take(3),
-    array.map(([text]) => Number(text)),
+    array.map(combine(tuple.first, string.toNumber)),
     array.product,
   );
 };
