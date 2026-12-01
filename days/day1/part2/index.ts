@@ -5,7 +5,7 @@ export const solve = (input: string) => {
     input,
     string.lines,
     array.occurrences,
-    array.sort((first, second) => first[1] - second[1]),
+    array.sortBy(tuple.second),
     array.take(3),
     array.map(([text]) => Number(text)),
     array.product,
