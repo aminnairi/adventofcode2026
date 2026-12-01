@@ -6,3 +6,4 @@ export * from "./map";
 export * from "./except";
 export * from "./only";
 export * from "./at";
+export * from "./effect";
