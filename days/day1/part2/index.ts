@@ -1,4 +1,4 @@
-import { pipe, string, array } from "@adventofcode/library";
+import { pipe, string, array, combine, tuple } from "@adventofcode/library";
 
 export const solve = (input: string) => {
   return pipe(
@@ -7,7 +7,7 @@ export const solve = (input: string) => {
     array.occurrences,
     array.sortBy(tuple.second),
     array.take(3),
-    array.map(([text]) => Number(text)),
+    array.map(combine(tuple.first, string.toNumber)),
     array.product,
   );
 };
