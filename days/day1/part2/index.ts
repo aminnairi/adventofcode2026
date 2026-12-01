@@ -1,47 +1,23 @@
-import { until } from "@adventofcode/library";
-
 export const solve = (input: string) => {
-  const initialValue = [50, 0] as [number, number];
-
-  const [, resets] = input
-    .split("\n")
-    .filter((line) => line.trim().length !== 0)
-    .reduce(([dial, resets], line) => {
-      const direction = line.slice(0, 1);
-      const clicks = Number(line.slice(1) || 0);
-
-      if (direction === "R") {
-        return until(clicks).reduce(
-          ([dial, resets]) => {
-            const nextDial = dial + 1;
-
-            if (nextDial > 99) {
-              return [0, resets + 1];
-            }
-
-            return [nextDial, resets];
-          },
-          [dial, resets] as [number, number],
-        );
-      }
-
-      return until(clicks).reduce(
-        ([dial, resets]) => {
-          const nextDial = dial - 1;
-
-          if (nextDial === 0) {
-            return [nextDial, resets + 1];
-          }
-
-          if (nextDial < 0) {
-            return [99, resets];
-          }
-
-          return [nextDial, resets];
+  const solution = Object.entries(
+    input
+      .split("\n")
+      .filter((line) => line.trim().length !== 0)
+      .map((line) => Number(line) || 0)
+      .reduce(
+        (occurrences, number) => {
+          return {
+            ...occurrences,
+            [number]: (occurrences[number] ?? 0) + 1,
+          };
         },
-        [dial, resets] as [number, number],
-      );
-    }, initialValue);
+        {} as Record<number, number>,
+      ),
+  ).toSorted((first, second) => {
+    return first[1] - second[1];
+  }).slice(0, 3).reduce((total, [id]) => {
+    return (Number(id) || 0) * total;
+  }, 1);
 
-  return resets;
+  return solution;
 };
