@@ -1,23 +1,13 @@
-export const solve = (input: string) => {
-  const solution = Object.entries(
-    input
-      .split("\n")
-      .filter((line) => line.trim().length !== 0)
-      .map((line) => Number(line) || 0)
-      .reduce(
-        (occurrences, number) => {
-          return {
-            ...occurrences,
-            [number]: (occurrences[number] ?? 0) + 1,
-          };
-        },
-        {} as Record<number, number>,
-      ),
-  ).toSorted((first, second) => {
-    return first[1] - second[1];
-  }).slice(0, 3).reduce((total, [id]) => {
-    return (Number(id) || 0) * total;
-  }, 1);
+import { pipe, string, array } from "@adventofcode/library";
 
-  return solution;
+export const solve = (input: string) => {
+  return pipe(
+    input,
+    string.lines,
+    array.occurrences,
+    array.sort((first, second) => first[1] - second[1]),
+    array.take(3),
+    array.map(([text]) => Number(text)),
+    array.product,
+  );
 };
