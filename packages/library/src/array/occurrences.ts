@@ -1,11 +1,11 @@
-export function occurrences<A>(items: A[]): [A, number][] {
-  return items.reduce((occurrences, item) => {
-    const occurrence = occurrences.find(([value]) => {
-      return value === item;
-    });
+export function occurrences<A>(items: ReadonlyArray<A>): ReadonlyArray<readonly [A, number]> {
+  return items.reduce((previousOccurrences, item) => {
+    const foundOccurrence = previousOccurrences.find(([value]) => 
+      value === item
+    );
 
-    if (occurrence) {
-      return occurrences.map(([value, occurrence]) => {
+    if (foundOccurrence) {
+      return previousOccurrences.map(([value, occurrence]) => {
         if (value === item) {
           return [value, occurrence + 1];
         }
@@ -15,8 +15,8 @@ export function occurrences<A>(items: A[]): [A, number][] {
     }
 
     return [
-      ...occurrences,
+      ...previousOccurrences,
       [item, 1]
     ];
-  }, [] as [A, number][]);
+  }, [] as ReadonlyArray<readonly [A, number]>);
 }

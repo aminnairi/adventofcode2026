@@ -1,5 +1,5 @@
 import { pipe } from "./pipe";
-import { test, expect } from "vitest";
+import { expect, test } from "vitest";
 
 function increment(value: number): number {
   return value + 1;

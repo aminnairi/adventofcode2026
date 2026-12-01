@@ -1,5 +1,5 @@
 import { occurrences } from "./occurrences";
-import { test, expect } from "vitest";
+import { expect, test } from "vitest";
 
 test("Should compute the occurrences of an array correctly", () => {
   expect(occurrences([52, 72, 72, 52, 37, 72])).toStrictEqual([

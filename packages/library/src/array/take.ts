@@ -1,5 +1,5 @@
 export function take(count: number) {
-  return <A>(items: A[]) => {
-    return items.slice(0, count);
-  }
+  return <A>(items: ReadonlyArray<A>) => 
+    items.slice(0, count)
+  
 }

@@ -1,4 +1,4 @@
-export function windows<A>(items: A[], size: number): A[][] {
+export function windows<A>(items: ReadonlyArray<A>, size: number): ReadonlyArray<ReadonlyArray<A>> {
   return items.reduce((previousWindows, _, index) => {
     const lastIndex = index + size;
 
@@ -10,5 +10,5 @@ export function windows<A>(items: A[], size: number): A[][] {
       ...previousWindows,
       items.slice(index, lastIndex),
     ];
-  }, [] as A[][]);
+  }, [] as ReadonlyArray<ReadonlyArray<A>>);
 }

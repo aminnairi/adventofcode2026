@@ -1,3 +1,3 @@
-export function first<A, B>(tuple: [A, B]): A {
+export function first<A>(tuple: readonly [A, unknown]): A {
   return tuple[0];
 }

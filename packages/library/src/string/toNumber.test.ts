@@ -1,5 +1,5 @@
 import { toNumber } from "./toNumber";
-import { test, expect } from "vitest";
+import { expect, test } from "vitest";
 
 test("It should parse a number correctly", () => {
   expect(toNumber("123")).toEqual(123);
