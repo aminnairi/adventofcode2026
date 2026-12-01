@@ -1996,5 +1996,5 @@ const input = `
 
 test("It should solve the day1 part1", () => {
   const solution = solve(input);
-  expect(solution).toEqual(6386);
+  expect(solution).toEqual(157068288);
 });
