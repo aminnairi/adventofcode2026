@@ -1,5 +1,8 @@
 # adventofcode2026
 
+[![CI](https://github.com/aminnairi/adventofcode2026/actions/workflows/ci.yml/badge.svg)](https://github.com/aminnairi/adventofcode2026/actions/workflows/ci.yml) [![License](https://img.shields.io/github/license/aminnairi/adventofcode2026)](https://github.com/aminnairi/adventofcode2026/blob/main/LICENSE) ![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-brightgreen)
+![TypeScript](https://img.shields.io/badge/Language-TypeScript-blue?logo=typescript)
+
 Advent of code 2026 edition written in TypeScript for Node.js.
 
 ## Usage
