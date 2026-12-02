@@ -1,5 +1,5 @@
 export function dropUntil<A>(condition: (item: A) => boolean) {
-  return function*(items: Readonly<Iterable<A>>): Readonly<Iterable<A>> {
+  return function*(items: Readonly<Generator<A>>): Readonly<Generator<A>> {
     let dropping = true;
 
     for (const item of items) {
