@@ -1,5 +1,4 @@
 export * from "./src/splitWhen";
-export * from "./src/until";
 
 export * from "./src/basics";
 export * as string from "./src/string";
