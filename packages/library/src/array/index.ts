@@ -12,3 +12,4 @@ export * from "./reverseSortBy";
 export * from "./accumulate";
 export * from "./findIndex";
 export * from "./dropWhile";
+export * from "./push";
