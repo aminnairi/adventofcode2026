@@ -16,3 +16,4 @@ export * from "./merge";
 export * from "./drop";
 export * from "./cycle";
 export * from "./chunks";
+export * from "./windows";
