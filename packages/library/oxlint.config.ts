@@ -9,5 +9,8 @@ export default defineConfig({
   options: {
     typeAware: true,
     typeCheck: true,
+  },
+  rules: {
+    "no-shadow": ["off"],
   }
 });
