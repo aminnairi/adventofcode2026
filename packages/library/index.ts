@@ -1,5 +1,3 @@
-export * from "./src/splitWhen";
-
 export * from "./src/basics";
 export * as string from "./src/string";
 export * as array from "./src/array";
