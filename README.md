@@ -1,6 +1,6 @@
 # adventofcode2026
 
-[![License](https://img.shields.io/github/license/aminnairi/adventofcode2026)](https://github.com/aminnairi/adventofcode2026/blob/main/LICENSE) ![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-brightgreen)
+[![License](https://img.shields.io/github/license/aminnairi/adventofcode2026)](https://github.com/aminnairi/adventofcode2026/blob/main/LICENSE) [![Advent of Code](https://img.shields.io/badge/Advent%20of%20Code-2026-brightgreen)](https://adventofcode.com/2026)
 ![TypeScript](https://img.shields.io/badge/Language-TypeScript-blue?logo=typescript) [![Continuous Integration](https://github.com/aminnairi/adventofcode2026/actions/workflows/continuous-integration.yaml/badge.svg)](https://github.com/aminnairi/adventofcode2026/actions/workflows/continuous-integration.yaml)
 
 Advent of code 2026 edition written in TypeScript for Node.js.
