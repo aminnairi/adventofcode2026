@@ -10,3 +10,4 @@ export * from "./sort";
 export * from "./sortBy";
 export * from "./reverseSortBy";
 export * from "./accumulate";
+export * from "./findIndex";
