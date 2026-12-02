@@ -1,4 +1,4 @@
-import { array, pipe, string, iterator, tuple } from "@adventofcode/library";
+import { array, pipe, string, iterator, tuple, number } from "@adventofcode/library";
 import { sort } from "./library/sort";
 
 export const solve = (program: string) => {
@@ -8,21 +8,22 @@ export const solve = (program: string) => {
   return pipe(
     sort(program),
     array.accumulate(tuple.from(0, waypoints), ([distance, previousWaypoints], instruction) => {
-      const travel = pipe(
-        previousWaypoints,
-        iterator.drop(1),
-        iterator.findIndex(string.equals(instruction)),
+      return tuple.from(
+        pipe(
+          previousWaypoints,
+          iterator.drop(1),
+          iterator.findIndex(string.equals(instruction)),
+          number.add(1),
+          number.add(distance),
+        ),
+        pipe(
+          initialWaypoints,
+          string.characters(),
+          array.cycle,
+          iterator.drop(1),
+          iterator.dropUntil(string.equals(instruction)),
+        ),
       );
-
-      const nextWaypoints = pipe(
-        initialWaypoints,
-        string.characters(),
-        array.cycle,
-        iterator.drop(1),
-        iterator.dropUntil(string.equals(instruction)),
-      );
-
-      return tuple.from(distance + travel + 1, nextWaypoints);
     }),
     tuple.first,
   );
