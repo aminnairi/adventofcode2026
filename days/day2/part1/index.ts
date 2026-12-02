@@ -15,7 +15,7 @@ export const solve = (input: string) => {
           number.add(distance),
           number.add(1),
         ),
-        pipe(previousWaypoints, array.dropWhile(string.equals(character)), array.push(waypoints)),
+        pipe(previousWaypoints, array.dropWhile(string.equals(character)), array.merge(waypoints)),
       );
     }),
     tuple.first,
