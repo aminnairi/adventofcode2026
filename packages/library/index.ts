@@ -8,3 +8,4 @@ export * as string from "./src/string";
 export * as array from "./src/array";
 export * as tuple from "./src/tuple";
 export * as number from "./src/number";
+export * as iterator from "./src/iterator";
