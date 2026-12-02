@@ -23,7 +23,14 @@ Advent of code 2026 edition written in TypeScript for Node.js.
 | Day 14 |   ☆    |   ☆    |
 | Day 15 |   ☆    |   ☆    |
 
-## Usage
+## Development
+
+### Requirements
+
+- [Node.js](https://nodejs.org/)
+- [NPM](https://www.npmjs.com/)
+
+### Usage
 
 In a new terminal, run the library test watcher.
 
@@ -40,21 +47,21 @@ npm -w days/day1/part1 start
 > [!TIP]
 > Replace `day1` with the available [days](./days) and `part1` with the available part.
 
-## Test
+### Test
 
-### All
+#### All
 
 ```bash
 npm --workspaces --if-present test
 ```
 
-### Per day
+#### Per day
 
 ```bash
 npm -w days/day1/part1 test
 ```
 
-### Library
+#### Library
 
 ```bash
 npm -w packages/library test
