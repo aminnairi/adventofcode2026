@@ -12,5 +12,7 @@ export default defineConfig({
   },
   rules: {
     "no-shadow": ["off"],
+    "no-var": ["error"],
+    "prefer-const": ["error"],
   }
 });
