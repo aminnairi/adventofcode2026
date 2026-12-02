@@ -5,6 +5,8 @@
 
 Advent of code 2026 edition written in TypeScript for Node.js.
 
+⭐⭐⭐⭐☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆☆
+
 ## Usage
 
 In a new terminal, run the library test watcher.
