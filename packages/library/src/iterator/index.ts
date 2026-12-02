@@ -3,3 +3,4 @@ export * from "./take";
 export * from "./array";
 export * from "./findIndex";
 export * from "./dropUntil";
+export * from "./until";
