@@ -14,3 +14,4 @@ export * from "./findIndex";
 export * from "./dropWhile";
 export * from "./push";
 export * from "./drop";
+export * from "./cycle";
