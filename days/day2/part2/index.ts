@@ -3,7 +3,7 @@ import { sort } from "./library/sort";
 
 export const solve = (program: string) => {
   const initialWaypoints = "roygbv";
-  const waypoints = pipe(initialWaypoints, string.cycle);
+  const waypoints = pipe(initialWaypoints, string.characters(), array.cycle);
 
   return pipe(
     sort(program),
@@ -16,7 +16,8 @@ export const solve = (program: string) => {
 
       const nextWaypoints = pipe(
         initialWaypoints,
-        string.cycle,
+        string.characters(),
+        array.cycle,
         iterator.drop(1),
         iterator.dropUntil(string.equals(instruction)),
       );
