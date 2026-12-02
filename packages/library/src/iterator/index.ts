@@ -5,3 +5,4 @@ export * from "./findIndex";
 export * from "./dropUntil";
 export * from "./until";
 export * from "./range";
+export * from "./pairs";
