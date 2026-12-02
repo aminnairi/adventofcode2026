@@ -12,6 +12,6 @@ export * from "./reverseSortBy";
 export * from "./accumulate";
 export * from "./findIndex";
 export * from "./dropWhile";
-export * from "./push";
+export * from "./merge";
 export * from "./drop";
 export * from "./cycle";
