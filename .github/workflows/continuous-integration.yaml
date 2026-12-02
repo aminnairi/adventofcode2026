@@ -16,5 +16,8 @@ jobs:
       - name: Dependencies
         run: npm install
 
+      - name: Lint
+        run: npm --workspaces --if-present run lint
+
       - name: Test
         run: npm --workspaces --if-present test
