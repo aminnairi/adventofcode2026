@@ -9,3 +9,4 @@ export * from "./at";
 export * from "./sort";
 export * from "./sortBy";
 export * from "./reverseSortBy";
+export * from "./accumulate";
