@@ -1,5 +1,5 @@
 export function findIndex<A>(condition: (item: A) => boolean) {
-  return (items: Generator<A>): number => {
+  return (items: Readonly<Iterable<A>>): number => {
     let index = 0;
 
     for (const item of items) {

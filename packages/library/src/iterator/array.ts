@@ -1,3 +1,3 @@
-export function array<A>(generator: Generator<A>): ReadonlyArray<A> {
+export function array<A>(generator: Readonly<Iterable<A>>): ReadonlyArray<A> {
   return [...generator];
 }
